@@ -1,0 +1,173 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Simulación - Recycling on Mars</title>
+    <link rel="stylesheet" href="Menu.css">
+</head>
+<body>
+    <div id="header">
+        <div class="logo-container">
+            <div id="logo">
+                <img src="MDT.png" alt="cargando" />
+            </div>
+            <div class="titulo-header">
+                <h1>Recycling on Mars</h1>
+                <p>Transformando desechos en recursos</p>
+            </div>
+        </div>
+        <div id="menu">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="Desechos.html">Desechos</a></li>
+                <li>Reciclaje
+                    <ul>
+                        <li><a href="Metales.html">Metales</a></li>
+                        <li><a href="Polimeros.html">Polimeros</a></li>
+                    </ul>
+                </li>
+                <li><a href="Simulacion.html">Simulación</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="hero-simulacion">
+        <div class="hero-content">
+            <h1>Simulación de Solución Implementada en Marte</h1>
+            <p>Renderizados 3D de nuestro sistema de reciclaje marciano</p>
+        </div>
+    </div>
+
+    <section class="galeria-simulacion">
+        <!-- Item 1 -->
+        <div class="item-simulacion">
+            <div class="imagen-container">
+                <img src="Poli_1.jpeg" alt="Sistema de reciclado de polímeros" />
+                <div class="overlay">
+                    <button class="btn-zoom" onclick="ampliarImagen('Poli_1.jpeg', 'Sistema de reciclado de polímeros')"></button>
+                </div>
+            </div>
+            <div class="info-simulacion">
+                <h3>Sistema de Reciclado de Polímeros</h3>
+                <p>Sistema integrado para el procesamiento y transformación de polímeros en ambiente marciano</p>
+                <div class="especificaciones">
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="item-simulacion reverse">
+            <div class="imagen-container">
+                <img src="Poli_2.jpeg" alt="Impresora 3D" />
+                <div class="overlay">
+                    <button class="btn-zoom" onclick="ampliarImagen('Poli_2.jpeg', 'Impresora 3D')"></button>
+                </div>
+            </div>
+            <div class="info-simulacion">
+                <h3>Impresora 3D Industrial</h3>
+                <p>Fabricación aditiva utilizando polímeros reciclados para producción </p>
+                <div class="especificaciones">
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="item-simulacion">
+            <div class="imagen-container">
+                <img src="Poli_3.jpeg" alt="Perspectiva del sistema" />
+                <div class="overlay">
+                    <button class="btn-zoom" onclick="ampliarImagen('Poli_3.jpeg', 'Perspectiva del sistema')"></button>
+                </div>
+            </div>
+            <div class="info-simulacion">
+                <h3>Perspectiva del Sistema Integrado</h3>
+                <p>Vista general del módulo de reciclaje mostrando la integración de todos los componentes</p>
+                <div class="especificaciones">
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="item-simulacion reverse">
+            <div class="imagen-container">
+                <img src="Poli_4.jpeg" alt="Contenedores clasificados" />
+                <div class="overlay">
+                    <button class="btn-zoom" onclick="ampliarImagen('Poli_4.jpeg', 'Contenedores clasificados')">🔍</button>
+                </div>
+            </div>
+            <div class="info-simulacion">
+                <h3>Sistema de Clasificación Automatizado</h3>
+                <p>Contenedores inteligentes para separación y almacenamiento de materiales por tipo y color</p>
+                <div class="especificaciones">
+                </div>
+            </div>
+        </div>
+
+<!--Item 5-->
+         <div class="item-simulacion">
+            <div class="imagen-container">
+                <img src="Metal_1.jpeg" alt="Perspectiva del sistema" />
+                <div class="overlay">
+                    <button class="btn-zoom" onclick="ampliarImagen('Poli_3.jpeg', 'Perspectiva del sistema')"></button>
+                </div>
+            </div>
+            <div class="info-simulacion">
+                <h3>Sistema de reciclado de los metales</h3>
+                <p>Vista general del módulo de reciclaje mostrando la integración de todos los componentes</p>
+                <div class="especificaciones">
+                </div>
+            </div>
+        </div>
+
+        <!--Item 6-->
+         <div class="item-simulacion reverse">
+            <div class="imagen-container">
+                <img src="Meta_2.jpeg" alt="Perspectiva del sistema" />
+                <div class="overlay">
+                    <button class="btn-zoom" onclick="ampliarImagen('Poli_3.jpeg', 'Perspectiva del sistema')"></button>
+                </div>
+            </div>
+            <div class="info-simulacion">
+                <h3>Maquina segunda prespectiva</h3>
+                <p>Vista general del módulo de reciclaje mostrando la integración de todos los componentes</p>
+                <div class="especificaciones">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para imagen ampliada -->
+    <div id="modalImagen" class="modal">
+        <span class="cerrar" onclick="cerrarModal()">&times;</span>
+        <img class="modal-contenido" id="imgAmpliada">
+        <div id="tituloModal"></div>
+    </div>
+
+    <br><br>
+
+    <script>
+        // Funcionalidad para el modal de imágenes
+        function ampliarImagen(src, titulo) {
+            const modal = document.getElementById('modalImagen');
+            const imgAmpliada = document.getElementById('imgAmpliada');
+            const tituloModal = document.getElementById('tituloModal');
+            
+            imgAmpliada.src = src;
+            tituloModal.textContent = titulo;
+            modal.style.display = 'block';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalImagen').style.display = 'none';
+        }
+
+        // Cerrar modal al hacer click fuera de la imagen
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalImagen');
+            if (event.target == modal) {
+                cerrarModal();
+            }
+        }
+    </script>
+      <div id="politica">© 2025. Todos los derechos. MDT</div>
+</body>
+</html>
